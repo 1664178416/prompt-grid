@@ -112,9 +112,9 @@ export default function Editor() {
     flushPendingPromptUpdate();
     const nextPromptId = prompt?.id ?? null;
     if (syncedPromptId.current === nextPromptId) return;
-    syncedPromptId.current = nextPromptId;
 
     const timer = window.setTimeout(() => {
+      syncedPromptId.current = nextPromptId;
       if (prompt) {
         setTitle(prompt.title || '');
         setSystemPrompt(prompt.systemPrompt || '');
