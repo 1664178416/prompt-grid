@@ -115,6 +115,7 @@ export default function Editor() {
 
     const timer = window.setTimeout(() => {
       syncedPromptId.current = nextPromptId;
+      setIsOptimizerOpen(false);
       if (prompt) {
         setTitle(prompt.title || '');
         setSystemPrompt(prompt.systemPrompt || '');

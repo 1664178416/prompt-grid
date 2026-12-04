@@ -11,6 +11,7 @@ assert.ok(promptBranch, 'Editor prompt synchronization branch should exist');
 test('clears variable inputs and selected test case when the active prompt changes', () => {
   assert.match(promptBranch, /setFilledVars\(\{\}\)/);
   assert.match(promptBranch, /setActiveTestCaseId\(null\)/);
+  assert.match(source, /const nextPromptId = prompt\?\.id \?\? null;[\s\S]*?setIsOptimizerOpen\(false\)/);
 });
 
 const editor = ts.createSourceFile('Editor.tsx', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
