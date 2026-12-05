@@ -13,6 +13,10 @@ const source = ts.transpileModule(
 function loadBackup({ browser = false } = {}) {
   const calls = [];
   const table = (name) => ({
+    toArray: async () => {
+      calls.push(`${name}.toArray`);
+      return [];
+    },
     clear: async () => { calls.push(`${name}.clear`); },
     bulkPut: async (records) => { calls.push([`${name}.bulkPut`, records]); },
   });
@@ -21,7 +25,7 @@ function loadBackup({ browser = false } = {}) {
     prompts: table('prompts'),
     transaction: async (_mode, _folders, _prompts, callback) => {
       calls.push('transaction');
-      await callback();
+      return callback();
     },
   };
   const exports = {};
@@ -79,6 +83,14 @@ test('accepts exported records, empty backups, and legacy metadata defaults', ()
   assert.equal(legacy.version, 1);
   assert.equal(legacy.exportedAt, '');
   assert.equal(legacy.folders.length + legacy.prompts.length, 0);
+});
+
+test('reads folders and prompts inside one read transaction when exporting', async () => {
+  const api = loadBackup();
+  const data = await api.createBackupData();
+  assert.deepEqual(data.folders, []);
+  assert.deepEqual(data.prompts, []);
+  assert.deepEqual(api.calls, ['transaction', 'folders.toArray', 'prompts.toArray']);
 });
 
 test('rejects invalid roots, missing arrays, and malformed folder records', () => {

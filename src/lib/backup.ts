@@ -82,17 +82,19 @@ function normalizeArray<T extends { id: string }>(value: unknown, name: string, 
 }
 
 export async function createBackupData(): Promise<BackupData> {
-  const [folders, prompts] = await Promise.all([
-    db.folders.toArray(),
-    db.prompts.toArray(),
-  ]);
+  return db.transaction('r', db.folders, db.prompts, async () => {
+    const [folders, prompts] = await Promise.all([
+      db.folders.toArray(),
+      db.prompts.toArray(),
+    ]);
 
-  return {
-    version: 1,
-    exportedAt: new Date().toISOString(),
-    folders,
-    prompts,
-  };
+    return {
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      folders,
+      prompts,
+    };
+  });
 }
 
 export function downloadJsonBackup(data: BackupData) {
