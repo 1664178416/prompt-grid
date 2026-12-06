@@ -54,6 +54,14 @@ test('previews both optimized prompts and enables applying a CRLF response', () 
   assert.doesNotMatch(html, /<button\b[^>]*\sdisabled(?:\s|=|\/?>)/);
 });
 
+test('previews both optimized prompts from a CR-only response', () => {
+  const html = renderResult('System instructions', 'User {{topic}}', '\r');
+  const previews = [...html.matchAll(/<pre\b[^>]*>([\s\S]*?)<\/pre>/g)];
+  assert.equal(previews.length, 2);
+  assert.match(previews[0][1], /System instructions/);
+  assert.match(previews[1][1], /User \{\{topic\}\}/);
+});
+
 for (const section of ['system', 'user']) {
   test(`renders ${section} optimization output as literal text`, () => {
     const payload = '<img src=x onerror="alert(1)"><b>hello</b> & {{topic}}';
