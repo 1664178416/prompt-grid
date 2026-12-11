@@ -56,7 +56,7 @@ export default function CommandPalette() {
     { id: 'new-folder', label: t.createFolderAction, icon: <FolderPlus size={16} /> },
     { id: 'export-data', label: t.exportData, icon: <Download size={16} /> },
     { id: 'import-data', label: t.importData, icon: <Upload size={16} /> }
-  ].filter(a => a.label.toLowerCase().includes(search.toLowerCase())), [search, t.createPromptAction, t.createFolderAction, t.exportData, t.importData]);
+  ].filter(a => a.label.toLowerCase().includes(normalizedSearch)), [normalizedSearch, t.createPromptAction, t.createFolderAction, t.exportData, t.importData]);
 
   const totalItems = filteredPrompts.length + actions.length;
   const safeSelectedIndex = totalItems === 0 ? 0 : Math.min(selectedIndex, totalItems - 1);
